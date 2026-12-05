@@ -44,11 +44,7 @@ const uploadLimits = {
   attachments: {
     maxFiles: maxFiles ?? defaultUploadLimits.attachments.maxFiles,
     maxFileBytes: maxAttachmentFileBytes,
-    maxTotalBytes: Math.min(
-      positiveInteger("CODEX_WEB_ATTACHMENT_MAX_TOTAL_MB", MEBIBYTE) ??
-        Math.max(defaultUploadLimits.attachments.maxTotalBytes, maxAttachmentFileBytes),
-      maxBufferedUploadBytes,
-    ),
+    maxTotalBytes: Math.max(defaultUploadLimits.attachments.maxTotalBytes, maxAttachmentFileBytes),
   },
   files: {
     maxFiles: maxFiles ?? defaultUploadLimits.files.maxFiles,
